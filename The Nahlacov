@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nahlacov Café</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      background-color: #f4e9e0;
+      color: rgb(75, 74, 74);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background-color: #d9c6b6;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    nav a {
+      color: rgb(75, 74, 74);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #a27b5c;
+    }
+
+    /* Hero section */
+    .hero {
+      background-image: url('thenahlacov.png');
+      background-size: 100% auto;
+      background-repeat: no-repeat;
+      background-position: center top;
+      height: 100vh;
+      color: white;
+      text-align: center;
+      padding-top: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h2,
+    .hero p {
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      background-color: #f6f2ed;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .menu-section h2 {
+      color: #6b4f4f;
+      margin-bottom: 30px;
+    }
+
+    .menu-category {
+      margin-bottom: 40px;
+    }
+
+    .menu-category h3 {
+      color: #a27b5c;
+      margin-bottom: 10px;
+    }
+
+    .menu-category ul {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .menu-category li {
+      background-color: #fff;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .menu-category li:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Konten utama */
+    .content {
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 20px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.8s ease;
+      background-color: #fff;
+    }
+
+    .content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .column {
+      width: 30%;
+    }
+
+    /* Section artikel tambahan */
+    .extra-section {
+      background-color: #f6f2ed;
+      text-align: center;
+      padding: 50px 20px;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.8s ease;
+    }
+
+    .extra-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .extra-section h2 {
+      color: #6b4f4f;
+    }
+
+    .extra-section p {
+      max-width: 850px;
+      margin: 25px auto;
+      color: #4d3c3c;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .extra-section ul {
+      list-style: none;
+      padding: 0;
+      max-width: 650px;
+      margin: 30px auto;
+      text-align: left;
+      font-size: 15px;
+      color: #4d3c3c;
+    }
+
+    .extra-section li {
+      margin: 10px 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #22577E;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.8s ease;
+    }
+
+    footer.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>The Nahlacov Café</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h2 id="greeting">Selamat Datang di The Nahlacov</h2>
+    <p>Tempat di mana aroma kopi menyatu dengan ketenangan dan cerita.</p>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="menu">
+    <h2>Menu & Pilihan Kami</h2>
+
+    <div class="menu-category">
+      <h3>Kopi Spesial</h3>
+      <ul>
+        <li><strong>Espresso Single Origin</strong><br><small>Biji Arabika lokal, seduh espresso.</small></li>
+        <li><strong>Kopi Susu “Tetangga”</strong><br><small>Kopi + susu + gula aren, rasa hangat khas lokal.</small></li>
+        <li><strong>Cold Drip / V60</strong><br><small>Seduh manual, nikmati aroma & flavour lengkap.</small></li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Milk-Based / Specialty</h3>
+      <ul>
+        <li><strong>Caramel Latte</strong><br><small>Latte + caramel, manis elegan.</small></li>
+        <li><strong>Mocha Chocolate</strong><br><small>Susui + kopi + coklat – dessert & kopi sekaligus.</small></li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Non-Kopi & Teh</h3>
+      <ul>
+        <li><strong>Herbal Tea</strong><br><small>Teh herbal pilihan – untuk yang santai dan bebas kafein.</small></li>
+        <li><strong>Chocolate Drink</strong><br><small>Minuman coklat premium – hot atau iced.</small></li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Camilan & Snack</h3>
+      <ul>
+        <li><strong>Homemade Cake</strong><br><small>Kue segar langsung dari dapur kami.</small></li>
+        <li><strong>Pastry Artisan</strong><br><small>Croissant & pastry lainnya – cocok pairing kopimu.</small></li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Signature & Merchandise</h3>
+      <ul>
+        <li><strong>“Tetangga” Blend 250 g</strong><br><small>Biji kopi premium untuk dibawa pulang.</small></li>
+        <li><strong>Merchandise Café</strong><br><small>Mug, tote-bag, kaos – untuk para penggemar setia.</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 Kolom Konten -->
+  <section class="content">
+    <div class="column">
+      <h3>Kopi Kami</h3>
+      <p>Kami menggunakan biji kopi pilihan dari petani lokal. Setiap seduhan memiliki cita rasa khas dan kehangatan yang berbeda di setiap cangkirnya.</p>
+    </div>
+    <div class="column">
+      <h3>Tempat Nyaman</h3>
+      <p>Desain interior kami dibuat minimalis dan hangat. Cocok buat kamu yang mau kerja, nongkrong, atau sekadar menikmati waktu sendiri.</p>
+    </div>
+    <div class="column">
+      <h3>Acara & Musik</h3>
+      <p>Nikmati malam santai dengan live music akustik setiap akhir pekan. Rasakan suasana penuh harmoni antara kopi dan nada.</p>
+    </div>
+  </section>
+
+  <!-- Another Text or Articles -->
+  <section class="extra-section" id="tentang">
+    <h2>Cerita di Balik The Nahlacov</h2>
+    <p>
+      The Nahlacov lahir dari ide sederhana: menciptakan ruang kecil yang hangat dan penuh makna.  
+      Di sini, aroma kopi bukan sekadar minuman — tapi cerita yang menyatukan tawa, inspirasi, dan pertemuan.  
+      Setiap tegukan kopi diracik oleh barista muda penuh semangat, dengan bahan lokal terbaik dan rasa yang tulus.
+    </p>
+
+    <h3 style="color:#a27b5c; margin-top:45px;">Kenapa Harus The Nahlacov?</h3>
+    <ul>
+      <li>☕ Racikan kopi khas dengan biji lokal pilihan</li>
+      <li>🍰 Camilan homemade yang selalu fresh</li>
+      <li>🪑 Tempat cozy buat nongkrong atau kerja santai</li>
+      <li>🎶 Musik akustik dan event mingguan</li>
+      <li>📶 Wi-Fi kencang dan colokan di setiap meja</li>
+    </ul>
+
+    <p style="font-style:italic; color:#6b4f4f; margin-top:40px;">
+      “Nikmati setiap momen dengan secangkir kopi dan ketenangan di The Nahlacov.”
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak">
+    <h3>The Nahlacov Café</h3>
+    <p>Jl. Merdeka No. 45, Semarang, Indonesia</p>
+    <p>Buka Setiap Hari | 09.00 - 22.00 WIB</p>
+    <div style="margin-top:15px;">
+      <a href="#">Instagram</a> |
+      <a href="#">TikTok</a> |
+      <a href="#">WhatsApp</a>
+    </div>
+    <p style="margin-top:20px; font-size:13px;">© 2025 The Nahlacov. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Greeting berubah sesuai waktu
+    const greeting = document.getElementById('greeting');
+    const hour = new Date().getHours();
+    if (hour < 11) {
+      greeting.textContent = "Selamat Pagi di The Nahlacov ☀️";
+    } else if (hour < 17) {
+      greeting.textContent = "Selamat Siang di The Nahlacov ☕";
+    } else {
+      greeting.textContent = "Selamat Malam di The Nahlacov 🌙";
+    }
+
+    // Navbar berubah warna saat scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+
+    // Efek fade-in saat scroll
+    const fadeElements = document.querySelectorAll('.content, .extra-section, footer');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
